@@ -1,11 +1,11 @@
-import { useState } from "react";
 import { ScrollReveal } from "./ScrollReveal";
 import { motion } from "motion/react";
-import { Shield, Globe, Server, Lock } from "lucide-react";
+import { Server, Lock } from "lucide-react";
+
+const CONTACT_EMAIL = "hello@animoanimo.mx";
+const DEMO_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demo of Animo")}`;
 
 export function CTA() {
-  const [email, setEmail] = useState("");
-
   return (
     <section
       id="contact"
@@ -31,23 +31,16 @@ export function CTA() {
             Book a 30-minute demo. We'll set up your standard — during the call.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto mb-6">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="flex-1 px-5 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-[#64748B] focus:outline-none focus:border-[#4F46E5] transition-colors"
-              style={{ fontFamily: "Inter", fontSize: "15px" }}
-            />
-            <motion.button
-              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white font-[600] shadow-lg shadow-[#4F46E5]/25"
+          <div className="mb-6">
+            <motion.a
+              href={DEMO_MAILTO}
+              className="inline-block px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#7C3AED] text-white font-[600] shadow-lg shadow-[#4F46E5]/25"
               style={{ fontFamily: "Inter", fontSize: "15px" }}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
               Request Demo
-            </motion.button>
+            </motion.a>
           </div>
 
           <p
@@ -56,17 +49,15 @@ export function CTA() {
           >
             Or reach us at{" "}
             <a
-              href="mailto:hello@animoanimo.mx"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="text-[#06B6D4] hover:underline"
             >
-              hello@animoanimo.mx
+              {CONTACT_EMAIL}
             </a>
           </p>
 
           <div className="flex flex-wrap justify-center gap-6">
             {[
-              { icon: Shield, text: "SOC 2 (Planned)" },
-              { icon: Globe, text: "GDPR Ready" },
               { icon: Server, text: "Enterprise-Grade" },
               { icon: Lock, text: "Your data stays yours" },
             ].map((b) => (
