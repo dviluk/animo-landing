@@ -2,7 +2,7 @@ import { ScrollReveal } from "./ScrollReveal";
 import { motion } from "motion/react";
 import { Server, Lock } from "lucide-react";
 
-const CONTACT_EMAIL = "hello@animoanimo.mx";
+const CONTACT_EMAIL = "hello@animoanimo.ai";
 const DEMO_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demo of Animo")}`;
 
 export function CTA() {
